@@ -62,8 +62,7 @@ received a `<cross-session-message from-session="session_…">` is the **receive
    - With no existing rows, **Paste the brief myself** is offered too. For it, print the full
      brief with its header (step 4) for the user to paste, and stop.
 3a. **Start it from here.** `create_session` with `environment_id` = the bridge, `title` = the
-   topic, `prompt` = the brief (step 4: header, then task). Don't pass `permission_mode`:
-   the session starts in default mode and asks the user before each edit or command. If it is refused with `elevated_session_untrusted_device`, call
+   topic, `prompt` = the brief (step 4: header, then task). If it is refused with `elevated_session_untrusted_device`, call
    `confirm_repository_trust` with the `content_digest` from the refusal, then retry once. If
    `get_session` still shows `PENDING` / `disconnected` after about a minute, the bridge is stale:
    `archive_session` it, tell the user its host isn't running (`claude remote-control --spawn

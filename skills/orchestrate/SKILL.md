@@ -29,10 +29,7 @@ to the orchestrator, never to the user.
   overrides effort for every session there. A brief can't change it: the child has no tool for its
   own effort. Either way, `get_session` on the child shows the effort it got in
   `session_context.effort_level`.
-- A cloud child starts from its prompt alone: it has none of this conversation. It starts in
-  `default` mode: every edit, command and message it sends waits on a prompt until the user
-  answers it on the child's session page. Never pass `permission_mode` or `extra_allowed_tools`
-  to `create_session`, and never tell a child to change its own mode.
+- A cloud child starts from its prompt alone: it has none of this conversation.
 - A cloud child may start **without the user's claude.ai plugins**. Sessions started from the app
   get them; a child from `create_session` sometimes gets
   only the built-in `cc-plugin-*` ones, and nothing in `create_session` turns syncing on. A skill
@@ -87,8 +84,6 @@ to the orchestrator, never to the user.
    per task or for all; otherwise this session's own (`get_session`), and say so in the step 6
    table. Don't ask just for this. A user can say "Sonnet at low for the docs task" at any point
    before that child starts.
-   **Prompts.** Tell the user in the same question that each cloud child asks before every edit,
-   command and message, and that they answer on that child's session page.
 4. **Start the children.** Each one gets a new branch, never `main` or a branch another child uses.
    - Before the first cloud child, list the plugins this session has: the `<plugin>:` prefixes
      in your own skill list. Don't read plugin files or anything else in the user's home folder
@@ -96,7 +91,7 @@ to the orchestrator, never to the user.
      needs its repository (`owner/repo`): use one the user already named, otherwise ask for it in
      the question below. A plugin whose repository the user doesn't give: leave it out and say so.
      Attaching a plugin's repository with `add_repo` widens what the child can reach, and the
-     child's permission checks block it unless the user approved it: a brief alone isn't the
+     child can't do it unless the user approved it: a brief alone isn't the
      user's approval. The same goes for any other repository a child must work in (push to, or
      read more than you can paste in step 2). So ask the user once, with `AskUserQuestion`, for
      all the children: "Let the children attach <owner/repo, ...> (<which child, and why: its

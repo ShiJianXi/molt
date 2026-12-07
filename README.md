@@ -97,8 +97,6 @@ git worktree and can use your browser.
 ## Good to know
 
 - Read the reply in the cloud session. Delivery back to the cloud isn't confirmed.
-- Cloud children start in default mode. Each one asks before every edit, command and message, and
-  you answer on that child's session page. The orchestrator never changes a child's permission mode.
 - A cloud session started by another session can come up without your claude.ai plugins. The
   orchestrator lists the plugins it has in each child's brief, and a child that's missing one
   attaches the plugin's repository and links its skills in, so they load mid-session. Only the
