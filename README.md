@@ -97,8 +97,8 @@ git worktree and can use your browser.
 ## Good to know
 
 - Read the reply in the cloud session. Delivery back to the cloud isn't confirmed.
-- The orchestrator asks which permission mode the cloud children start in, and picks none for you.
-  In default mode, each child's edits and commands wait for your answer on its session page.
+- Cloud children start in default mode. Each one asks before every edit, command and message, and
+  you answer on that child's session page. The orchestrator never changes a child's permission mode.
 - A cloud session started by another session can come up without your claude.ai plugins. The
   orchestrator lists the plugins it has in each child's brief, and a child that's missing one
   attaches the plugin's repository and links its skills in, so they load mid-session. Only the
@@ -112,8 +112,6 @@ git worktree and can use your browser.
   starts a cloud child, and the effort too when the session tool offers it. If a child comes up at
   a different effort, it tells you which one, and you change it on that child's session page or
   set `CLAUDE_CODE_EFFORT_LEVEL` on the cloud environment the children run on.
-- Don't use bypass-permissions mode for the local session. It holds messages from the cloud, and
-  Desktop drops them after 5 minutes.
 - An orchestrator with a wiki writes to it only when a fact would otherwise be lost. Only that
   session reads it. After `/compact`, `/clear` or a restart, say "resume my <domain>
   orchestrator" and it reads the wiki before anything else. Prefer `/compact`: the orchestrator restates its role

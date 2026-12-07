@@ -35,8 +35,6 @@ received a `<cross-session-message from-session="session_…">` is the **receive
   undone: it limits the cloud session to the user's trusted devices. A listed bridge can be stale:
   its host has stopped, yet it still says `active`, and a session sent to it stays `PENDING` /
   `disconnected`.
-- A local session in bypass-permissions mode holds messages from a cloud session; Desktop drops
-  them after 5 minutes. Run the pickup session in any other mode.
 - Local → cloud delivery is never confirmed; the reply lands in the cloud session's own
   transcript. A 38 KB message went through in one send. `ListAgents` shows only the newest cloud
   sessions, so an old one can be missing.
@@ -64,8 +62,8 @@ received a `<cross-session-message from-session="session_…">` is the **receive
    - With no existing rows, **Paste the brief myself** is offered too. For it, print the full
      brief with its header (step 4) for the user to paste, and stop.
 3a. **Start it from here.** `create_session` with `environment_id` = the bridge, `title` = the
-   topic, `prompt` = the brief (step 4: header, then task). Don't pass `permission_mode:
-   "bypassPermissions"`. If it is refused with `elevated_session_untrusted_device`, call
+   topic, `prompt` = the brief (step 4: header, then task). Don't pass `permission_mode`:
+   the session starts in default mode and asks the user before each edit or command. If it is refused with `elevated_session_untrusted_device`, call
    `confirm_repository_trust` with the `content_digest` from the refusal, then retry once. If
    `get_session` still shows `PENDING` / `disconnected` after about a minute, the bridge is stale:
    `archive_session` it, tell the user its host isn't running (`claude remote-control --spawn
@@ -82,7 +80,7 @@ received a `<cross-session-message from-session="session_…">` is the **receive
      worktree` left running in the project folder. Once that is running, step 3a also works next
      time.
    - At the computer, in Claude Desktop: a new Code session in the project folder, with Remote
-     Control on for it, in any permission mode but bypass.
+     Control on for it.
    - At the computer, in a terminal: `claude remote-control` in the project folder.
 
    Add `--chrome` to `claude remote-control` when the task needs the browser: the sessions it
