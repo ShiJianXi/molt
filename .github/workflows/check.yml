@@ -33,7 +33,7 @@ jobs:
       - name: The brief's plugin-loading block links skills once and never overwrites
         run: |
           set -e
-          repo=$PWD; tmp=$(mktemp -d)
+          repo=$(pwd); tmp=$(mktemp -d)
           sed -n '/^   ```sh$/,/^   ```$/p' skills/orchestrate/SKILL.md | sed '1d;$d;s/^   //' > "$tmp/block.sh"
           HOME="$tmp" p=molt r="$repo" sh "$tmp/block.sh" > /dev/null
           for s in artifact-plan cloud-local-bridge orchestrate orchestrator-wiki; do
