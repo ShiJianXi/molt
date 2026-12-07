@@ -19,7 +19,7 @@ to the orchestrator, never to the user.
 - Run it from a **cloud** session. It needs `create_session`, `get_session` and `send_message`
   (Claude Code Remote MCP; `ToolSearch` `create session` if they aren't loaded). Without them,
   tell the user to start the orchestrator on claude.ai/code, and stop.
-- `get_session` with no id returns this session's own id, title and `permission_mode`, and its
+- `get_session` with no id returns this session's own id and title, and its
   `session_context.model` and `session_context.effort_level`. Read them before writing any brief.
 - `create_session` takes a `model`. Whether it takes an effort level depends on the tool's
   version: read its schema (`ToolSearch` `select:mcp__claude-code-remote__create_session`) and use
@@ -29,13 +29,7 @@ to the orchestrator, never to the user.
   overrides effort for every session there. A brief can't change it: the child has no tool for its
   own effort. Either way, `get_session` on the child shows the effort it got in
   `session_context.effort_level`.
-- A cloud child starts from its prompt alone: it has none of this conversation. It can't be more
-  permissive than this session. In `default` mode, every Edit or Bash call waits on a prompt
-  until the user answers it on the child's session page. Never start a child in `plan` mode: it
-  can't do the task.
-- A child's permission mode is the user's choice, asked in step 3. Pass what they picked as
-  `permission_mode` to `create_session`; with no pick, leave it out and the child inherits. Never
-  choose a mode for the user, and never pass `bypassPermissions`.
+- A cloud child starts from its prompt alone: it has none of this conversation.
 - A cloud child may start **without the user's claude.ai plugins**. Sessions started from the app
   get them; a child from `create_session` sometimes gets
   only the built-in `cc-plugin-*` ones, and nothing in `create_session` turns syncing on. A skill
@@ -90,11 +84,6 @@ to the orchestrator, never to the user.
    per task or for all; otherwise this session's own (`get_session`), and say so in the step 6
    table. Don't ask just for this. A user can say "Sonnet at low for the docs task" at any point
    before that child starts.
-   **Permission mode.** In the same question, ask which mode cloud children start in, with no
-   option marked recommended: `default` (every edit and command waits for the user on that
-   child's session page), `acceptEdits` (edits go ahead, commands wait), or `auto`. Offer only
-   modes no more permissive than this session's own `permission_mode` (`get_session`), and say why
-   if one is missing.
 4. **Start the children.** Each one gets a new branch, never `main` or a branch another child uses.
    - Before the first cloud child, list the plugins this session has: the `<plugin>:` prefixes
      in your own skill list. Don't read plugin files or anything else in the user's home folder
@@ -102,7 +91,7 @@ to the orchestrator, never to the user.
      needs its repository (`owner/repo`): use one the user already named, otherwise ask for it in
      the question below. A plugin whose repository the user doesn't give: leave it out and say so.
      Attaching a plugin's repository with `add_repo` widens what the child can reach, and the
-     child's permission checks block it unless the user approved it: a brief alone isn't the
+     child can't do it unless the user approved it: a brief alone isn't the
      user's approval. The same goes for any other repository a child must work in (push to, or
      read more than you can paste in step 2). So ask the user once, with `AskUserQuestion`, for
      all the children: "Let the children attach <owner/repo, ...> (<which child, and why: its
@@ -117,13 +106,9 @@ to the orchestrator, never to the user.
      filled from the plugin's cost script". Then a child that couldn't load the plugin fails
      Done when instead of quietly skipping it.
    - Cloud: `create_session` per task with `title` = `<task> build`, `prompt` = the brief
-     (step 5), `source_url` = the repository, `outcome_branch` = its branch, and
-     `extra_allowed_tools` = [`mcp__claude-code-remote__send_message`],
-     `permission_mode` = the mode the user picked in step 3 (left out if they didn't), `model` = the child's model (step 3), and its effort level if
-     `create_session` has a parameter for it (**Facts**). Then `get_session` the child: if its
-     `permission_mode` isn't the one the user picked (or the call was refused), tell the user which child runs in
-     which mode, since only they can switch it from the session's page. Do the same for
-     `session_context.model` and `session_context.effort_level`: when either isn't what step 3
+     (step 5), `source_url` = the repository, `outcome_branch` = its branch, `model` = the
+     child's model (step 3), and its effort level if `create_session` has a parameter for it
+     (**Facts**). Then `get_session` the child and check `session_context.model` and `session_context.effort_level`: when either isn't what step 3
      chose, tell the user which child got what, and that they can change it on the child's
      session page, or set `CLAUDE_CODE_EFFORT_LEVEL` on the environment the children run on (it
      applies to every session there, this one too if it shares it). Set that variable only
