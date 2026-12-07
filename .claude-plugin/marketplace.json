@@ -31,7 +31,7 @@
         "sendmessage",
         "orchestration",
         "browser",
-            "local-files",
+        "local-files",
         "parallel-sessions",
         "multi-session",
         "orchestrate",
