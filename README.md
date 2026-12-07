@@ -97,7 +97,8 @@ git worktree and can use your browser.
 ## Good to know
 
 - Read the reply in the cloud session. Delivery back to the cloud isn't confirmed.
-- Run parallel tasks from a cloud session in **auto** mode, or they stall waiting for approvals.
+- The orchestrator asks which permission mode the cloud children start in, and picks none for you.
+  In default mode, each child's edits and commands wait for your answer on its session page.
 - A cloud session started by another session can come up without your claude.ai plugins. The
   orchestrator lists the plugins it has in each child's brief, and a child that's missing one
   attaches the plugin's repository and links its skills in, so they load mid-session. Only the
