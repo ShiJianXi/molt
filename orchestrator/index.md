@@ -21,7 +21,7 @@ A Claude Code orchestrator is one session that plans the work and hands each tas
 6. **Track the board.** For work with dependencies, say "plan this and track it on a board" to get a live plan board.
 7. **Review and merge.** When a pull request is ready, the orchestrator checks it, tells you, and asks whether to archive that session.
 
-Run the orchestrator from a cloud session in **auto** mode, or the child sessions stall waiting for approvals.
+The orchestrator asks which permission mode the child sessions start in and never picks one for you. In default mode, each child's edits and commands wait for your answer on its session page.
 
 ## Things to say
 
