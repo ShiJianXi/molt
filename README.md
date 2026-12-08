@@ -20,7 +20,7 @@ steps from cloud sessions to your computer.
 [Install](#install) ·
 [FAQ](#faq)
 
-![A cloud session hands a sign-in to a local session, which does it and sends the result back](assets/demo.gif)
+![A cloud session hands a sign-in to a local session, which does it and sends the result back](https://shijianxi.github.io/molt/assets/demo.gif)
 
 ## What is a Claude Code orchestrator?
 
@@ -202,8 +202,9 @@ has no `<` or `>` (claude.ai strips them from descriptions), a check that every 
 allowed type, and a run of the brief's plugin-loading block, on every pull request. The evals call
 the model, so CI leaves them out. Run them by hand before a release.
 
-The plugin directory accepts only Markdown, text, JSON, YAML and PNG, JPEG, GIF, WebP or ICO images
-from plugins outside a Verified organization, with no file starting with `#!`. Keep scripts,
+The plugin directory accepts only Markdown, text, JSON and YAML from plugins outside a Verified
+organization, with no file starting with `#!`. It also refuses images it can't check, so the
+demo GIF and other images live on the `gh-pages` branch and the README links them by URL. Keep scripts,
 HTML and test programs out of the repository; a check that needs code goes inline in
 `check.yml`.
 
