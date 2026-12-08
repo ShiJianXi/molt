@@ -16,12 +16,11 @@ jobs:
       - name: No angle brackets in skill frontmatter (claude.ai strips them from descriptions)
         run: |
           awk 'FNR==1{n=0} /^---$/{n++; next} {l=$0; sub(/:[ ]*[>|][-+0-9]*[ ]*(#.*)?$/, "", l)} n==1 && l ~ /[<>]/ {print FILENAME": "$0; bad=1} END{exit bad}' skills/*/SKILL.md
-      - name: Only file types the plugin directory accepts
+      - name: Only text files (the directory refuses images it can't check; they live on gh-pages)
         run: |
           bad=0
           while IFS= read -r -d '' f; do
             case "$f" in
-              *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico) continue ;;
               *.md|*.txt|*.json|*.yml|*.yaml|LICENSE|.gitignore) ;;
               *) echo "not an allowed type: $f"; bad=1; continue ;;
             esac
