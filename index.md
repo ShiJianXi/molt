@@ -15,6 +15,8 @@ A Claude Code orchestrator is one session that plans the work and hands each tas
 
 ## Install
 
+Molt is listed in the [Claude plugin directory](https://claude.com/plugins).
+
 1. Open [Customize → Plugins](https://claude.ai/customize/plugins) on claude.ai.
 2. Find **Molt** under Discover. Choose Add.
 3. Start a new session.
