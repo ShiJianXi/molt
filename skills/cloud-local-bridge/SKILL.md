@@ -27,7 +27,7 @@ received a `<cross-session-message from-session="session_…">` is the **receive
   Control. Desktop: a session joins when the app's "Connect new sessions to Remote Control" setting
   is on or the user turns it on for that session; with auto-archive on PR close, it disappears when
   its PR closes. Terminal: only a session the user puts on Remote Control.
-- A computer running Remote Control in server mode with a worktree per session ([Remote Control](https://code.claude.com/docs/en/remote-control)) shows up in the cloud's
+- A computer running Remote Control in server mode with a worktree per session shows up in the cloud's
   `list_environments` as `kind: "bridge"`, named `<host>:<folder>:<id>`. `create_session` with
   that `environment_id` starts a local session there in its own git worktree, without the user
   doing anything. The first try per cloud session is refused with `elevated_session_untrusted_device`

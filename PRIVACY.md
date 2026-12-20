@@ -11,4 +11,4 @@ Claude settings, and it tells Claude never to put any sign-in detail in a messag
   your own Claude Code sessions with Claude Code's built-in `ListAgents` and `SendMessage` tools.
   Those messages are handled by Claude Code under Anthropic's privacy policy, not by this plugin.
 
-Questions: open an issue at https://github.com/ShiJianXi/molt/issues.
+Questions: open an issue on the GitHub repository.

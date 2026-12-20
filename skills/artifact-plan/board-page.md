@@ -79,7 +79,7 @@ waiting, failed.
 
 - Build every element with `textContent` and `createElement`, never `innerHTML`: task fields are
   free text.
-- Link `pr` only when it starts with `https://github.com/`, with `target="_blank"` and
+- Link `pr` only when it is an https link to GitHub, with `target="_blank"` and
   `rel="noopener"`; otherwise show nothing.
 - Works at phone width: rows stack, the graph scrolls inside its card, no page-wide horizontal
   scroll. Visible focus rings on rows and nodes. No motion when `prefers-reduced-motion`.
