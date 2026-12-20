@@ -14,7 +14,7 @@ Claude desktop app or the terminal.
 2. Edit the skill under `skills/`. Keep `SKILL.md` frontmatter free of `<` and `>`, because
    claude.ai strips them from descriptions. Add only Markdown, text, JSON or YAML files:
    the plugin directory refuses scripts, HTML and other programs from unverified publishers, and
-   images it can't check. Images go on the `gh-pages` branch and are linked by URL; the only exception is the listing icon.
+   images it can't check. Images go on the `gh-pages` branch and are linked by URL.
 3. Run the checks in the Development section. CI runs the same ones on your pull
    request, except the evals, which call the model.
 4. If you fix a bug, add a check that fails before the fix and passes after it.
