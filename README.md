@@ -168,8 +168,7 @@ request. Run `claude plugin validate . --profile directory` by hand too. The eva
 the model, so CI leaves them out. Run them by hand before a release.
 
 Keep plugin files to Markdown, text, JSON and YAML. No file should start with `#!`.
-The listing icon is the only image shipped with Molt. Keep its filename out of documentation,
-scripts and settings because the directory can flag even a mention in the README.
+Molt ships no images or fonts.
 Link to the demo GIF and other images on the `gh-pages` branch by URL. Keep scripts,
 HTML and test programs out of the repository. Put checks that need code inline in `check.yml`.
 
