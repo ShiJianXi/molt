@@ -9,6 +9,8 @@ tasks, runs each in its own parallel session, tracks them on a live plan board, 
 memory in a private wiki so it can run for weeks. It can also hand browser, sign-in and local-file
 steps from cloud sessions to your computer.
 
+Molt is listed in the [Claude plugin directory](https://claude.com/plugins).
+
 *Formerly Cloud Local Bridge.*
 
 [Website](https://shijianxi.github.io/molt/) · [FAQ](#faq)

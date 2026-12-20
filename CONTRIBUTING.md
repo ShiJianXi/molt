@@ -4,7 +4,7 @@ Thanks for helping. Molt is small, so the process is light.
 
 ## Report a bug or ask for something
 
-Open an [issue](https://github.com/ShiJianXi/molt/issues). Say what you asked Claude to do, what
+Open an issue on the GitHub repository. Say what you asked Claude to do, what
 happened, and what you expected. Mention whether you were in a Claude Code on the web session, the
 Claude desktop app or the terminal.
 
@@ -14,6 +14,9 @@ Claude desktop app or the terminal.
 2. Edit the skill under `skills/`. Keep `SKILL.md` frontmatter free of `<` and `>`, because
    claude.ai strips them from descriptions. Add only Markdown, text or JSON files: no scripts,
    programs, images or fonts. Images go on the `gh-pages` branch and are linked by address.
+   Keep install steps, commands, command options and variables out of every file, and web
+   addresses out of every file except the top-level README and the link fields in `plugin.json`:
+   the Claude plugin directory refuses updates that add them.
 3. Run the evals for the skill you changed.
 4. If you fix a bug, add an eval that fails before the fix and passes after it.
 5. Update the docs to match, and bump `version` in `.claude-plugin/plugin.json` for anything users
