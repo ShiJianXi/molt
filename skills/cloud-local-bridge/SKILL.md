@@ -1,8 +1,8 @@
 ---
 name: cloud-local-bridge
 description: >
-  Hand work between the user's cloud sessions (Claude Code on the web, claude.ai/code) and local
-  sessions (Claude Desktop, `claude remote-control`) and get the result back without the user naming
+  Hand work between the user's cloud sessions (Claude Code on the web) and local
+  sessions (Claude Desktop, or Remote Control from a terminal) and get the result back without the user naming
   sessions. Use when a cloud session needs something only the user's machine can do (browser, OAuth
   sign-in, desktop apps, local files, local MCP servers) — "delegate to a local agent", "hand this to
   my local session", "run this on my computer" — and when a local session receives a
@@ -26,8 +26,8 @@ received a `<cross-session-message from-session="session_…">` is the **receive
 - A local session is visible from the cloud only while it is open, unarchived and on Remote
   Control. Desktop: a session joins when the app's "Connect new sessions to Remote Control" setting
   is on or the user turns it on for that session; with auto-archive on PR close, it disappears when
-  its PR closes. Terminal: only `claude remote-control` (or `/remote-control` inside a session).
-- A computer running `claude remote-control --spawn worktree` shows up in the cloud's
+  its PR closes. Terminal: only a session the user puts on Remote Control.
+- A computer running Remote Control in server mode with a worktree per session ([Remote Control](https://code.claude.com/docs/en/remote-control)) shows up in the cloud's
   `list_environments` as `kind: "bridge"`, named `<host>:<folder>:<id>`. `create_session` with
   that `environment_id` starts a local session there in its own git worktree, without the user
   doing anything. The first try per cloud session is refused with `elevated_session_untrusted_device`
@@ -65,25 +65,25 @@ received a `<cross-session-message from-session="session_…">` is the **receive
    topic, `prompt` = the brief (step 4: header, then task). If it is refused with `elevated_session_untrusted_device`, call
    `confirm_repository_trust` with the `content_digest` from the refusal, then retry once. If
    `get_session` still shows `PENDING` / `disconnected` after about a minute, the bridge is stale:
-   `archive_session` it, tell the user its host isn't running (`claude remote-control --spawn
-   worktree` in that folder brings it back), and ask again from step 2. Once it runs, tell the
+   `archive_session` it, tell the user its host isn't running (Remote Control server mode with a worktree per session,
+   started in that folder, brings it back), and ask again from step 2. Once it runs, tell the
    user its title. Skip step 4: the brief is already sent. Its reply comes as described in
    step 4, and `list_events` / `get_session` on its `session_…` id show its progress and result
    too. Send follow-ups there with `send_message`.
 3b. **The user opens one.** Give the user these ways, then ask with `AskUserQuestion` whether it is
    open (**It's open** / **Cancel**):
-   - From claude.ai/code or the Claude app, without going to the computer: start a new session and
+   - From Claude Code on the web or the Claude app, without going to the computer: start a new session and
      pick the computer in its Remote Control menu. This works only if the computer is set up for
      it: Claude Desktop with **Settings > Claude Code > Use this computer from your phone and
-     claude.ai** on and the project folder added under it, or `claude remote-control --spawn
-     worktree` left running in the project folder. Once that is running, step 3a also works next
+     claude.ai** on and the project folder added under it, or Remote Control server mode with a worktree per
+     session left running in the project folder. Once that is running, step 3a also works next
      time.
    - At the computer, in Claude Desktop: a new Code session in the project folder, with Remote
      Control on for it.
-   - At the computer, in a terminal: `claude remote-control` in the project folder.
+   - At the computer, in a terminal: Remote Control started in the project folder.
 
-   Add `--chrome` to `claude remote-control` when the task needs the browser: the sessions it
-   starts begin with Chrome off.
+   When the task needs the browser, ask the user to start Remote Control with Chrome turned on:
+   the sessions it starts begin with Chrome off.
 
    Then run `ListAgents` again and take the local row that was not there in step 1. Exactly one new
    row: use it and tell the user its title. None or several: ask again with those rows as options.
@@ -92,7 +92,7 @@ received a `<cross-session-message from-session="session_…">` is the **receive
    in, then the task:
 
    ```
-   HANDOFF from cloud session "<your title as claude.ai/code shows it, not user-xx>"
+   HANDOFF from cloud session "<your title as Claude Code on the web shows it, not user-xx>"
    Topic: <a few words naming the work, e.g. "Google OAuth sign-in for staging">
    Reply: SendMessage to the ListAgents row titled exactly as above. Not the session_… id, not
           mcp__ccd_session_mgmt__send_message, not a "Claude Code Remote MCP" tool.
@@ -122,4 +122,4 @@ received a `<cross-session-message from-session="session_…">` is the **receive
    sign-in details it produced.
 4. If every route fails, `SendUserFile` the report and give the user the exact cloud title to paste
    it into. Tell the user the send is unconfirmed and where to look: the cloud session on
-   claude.ai/code.
+   Claude Code on the web.

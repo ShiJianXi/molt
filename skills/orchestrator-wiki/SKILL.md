@@ -14,26 +14,26 @@ description: >
 
 One **wiki** per long-running orchestrator. It belongs to that one session: only it reads the wiki,
 only it writes to it, and no other session, child, thread or file ever gets the link. It holds what
-the orchestrator would otherwise lose on `/compact` or `/clear`, and nothing else. Over weeks it
+the orchestrator would otherwise lose on compact or clear, and nothing else. Over weeks it
 stays small: what falls off the pages goes to an archive inside the same wiki (step 8), and the
 orchestrator reviews its own friction now and then to tidy up and learn rules (step 9).
 
 The page is written from `wiki-page.md` in this skill's directory; the data lives in the
 artifact's database, so writes are database writes, never republishes. Nothing reloads the
-wiki for you: after `/compact` or `/clear` the user says "resume my <domain> orchestrator" (or a
+wiki for you: after compact or clear the user says "resume my <domain> orchestrator" (or a
 compacted summary names the wiki) and step 4 runs.
 
 ## Facts that shape the procedure (November 2026, Claude Code 2.1.31x)
 
-- `/compact` and `/clear` run as soon as they are typed. No model turn comes before them, so
+- Compact and clear run as soon as they are typed. No model turn comes before them, so
   nothing can be saved "just before". The wiki is written as facts happen (step 3), so it is
   current whenever either runs.
-- `/compact` keeps Claude Code's own session id. `/clear` starts a new one. Both stay in the same Claude process.
-- After `/compact` the summary usually still names the domain and the wiki link; after `/clear`
+- Compact keeps Claude Code's own session id. clear starts a new one. Both stay in the same Claude process.
+- After compact the summary usually still names the domain and the wiki link; after clear
   nothing does. Either way, the user's "resume my <domain> orchestrator" is the trigger, and
   step 5 finds the wiki when the link isn't in context.
 - The cloud `session_…` id from `get_session` is not Claude Code's own id: it names the
-  Claude Code on the web session and survives `/compact`, `/clear` and a container restart. A local
+  Claude Code on the web session and survives compact, clear and a container restart. A local
   session has no id you can read, so there the user's word is the proof of ownership. If the ids
   ever don't match after the user asked you to resume, that request is the user's word for step 6.
 
@@ -84,13 +84,13 @@ If the Artifact tool or `ArtifactData` isn't available, say so in one line and g
      gave. The others start with `items: []`.
    - `log/e1`: `{at, text: "Wiki created for <domain>."}`.
 3. Tell the user in one line: the link, that only they and this session can read it, to prefer
-   `/compact` over `/clear`, and that after `/clear` they say "resume my <domain> orchestrator".
+   compact over clear, and that after clear they say "resume my <domain> orchestrator".
 
 ## 3. Write only when necessary
 
 Most turns write nothing. Write a fact only when all three hold:
 
-1. **It would be lost.** After a compaction or `/clear` you would have to ask the user again or
+1. **It would be lost.** After a compaction or clear you would have to ask the user again or
    redo work to get it back.
 2. **It has no other home.** It can't be re-read cheaply from the repository, a PR, a plan board,
    Jira or a child session. If it can, store the link at most.
@@ -128,7 +128,7 @@ Writing rules, for every field except `details`:
   doc is `log/e<n>`: `{at, text}`, or `{at, text, kind: "friction", topic}` for friction (below).
 
 **Friction lines.** The review learns only from what was written down at the time, because
-transcripts don't survive `/clear` or a new container. When one of these happens, add a friction
+transcripts don't survive clear or a new container. When one of these happens, add a friction
 log line in the same batch as any other write that turn, or on its own: the user corrected how you
 work ("don't open PRs as drafts"), a child failed or had to be re-briefed, something needed a
 retry, or a `needsYou` item has waited more than 2 days. `text` is one plain sentence of what went
@@ -168,7 +168,7 @@ that no longer hold to the archive (step 8) before adding; never just drop them.
 and the latest 40 log lines under about 2,000 tokens. The archive doesn't count: it is never read
 on resume.
 
-## 4. Resume after `/compact` or `/clear`
+## 4. Resume after compact or clear
 
 The user asks to resume ("resume my <domain> orchestrator"), or a compacted summary says this
 session is a domain orchestrator with a wiki. With the link in context, before replying to anything:
@@ -186,7 +186,7 @@ session is a domain orchestrator with a wiki. With the link in context, before r
 
 ## 5. Resume without the link
 
-The link isn't in context (after `/clear`, a restart, or a summary that dropped it). Find the wiki:
+The link isn't in context (after clear, a restart, or a summary that dropped it). Find the wiki:
 `Artifact` `list`, look for `<domain> wiki`, `get` its `wiki/meta`, and check rule 1. A match is
 yours: run step 4. Found but no match: go to step 6, since the user asked to resume. No wiki
 found: ask the user for the link and go to step 6.
