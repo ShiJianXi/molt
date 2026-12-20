@@ -3,7 +3,7 @@
 [![check](https://github.com/ShiJianXi/molt/actions/workflows/check.yml/badge.svg)](https://github.com/ShiJianXi/molt/actions/workflows/check.yml)
 [![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FShiJianXi%2Fmolt%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#add-molt)
 
 **A Claude Code workflow kit that sheds its shell as the way we work with Claude changes.**
 
@@ -14,10 +14,10 @@ tasks, runs each in its own parallel session, tracks them on a live plan board, 
 memory in a private wiki so it can run for weeks. It can also hand browser, sign-in and local-file
 steps from cloud sessions to your computer.
 
-*Formerly Cloud Local Bridge. Already installed it? See [Renamed from Cloud Local Bridge](#renamed-from-cloud-local-bridge).*
+*Formerly Cloud Local Bridge. Already added it? See [Renamed from Cloud Local Bridge](#renamed-from-cloud-local-bridge).*
 
 [Website](https://shijianxi.github.io/molt/) ·
-[Install](#install) ·
+[Add Molt](#add-molt) ·
 [FAQ](#faq)
 
 ![A cloud session hands a sign-in to a local session, which does it and sends the result back](https://shijianxi.github.io/molt/assets/demo.gif)
@@ -43,7 +43,7 @@ Molt gives Claude Code the skills to work this way. The orchestrator runs in a c
   new one for you.
 - **Replies find their way back.** No session ids to copy around.
 
-## Install
+## Add Molt
 
 Add it once to your claude.ai account. Your cloud and local sessions both get it.
 
@@ -55,20 +55,6 @@ Add it once to your claude.ai account. Your cloud and local sessions both get it
 Not in Discover yet, or want the newest version? Choose **Add → Add marketplace** instead and enter
 `ShiJianXi/molt`.
 
-<details>
-<summary>Other ways to install</summary>
-
-| Way | Works in cloud sessions? |
-|---|---|
-| `/plugin install molt --marketplace ShiJianXi/molt` in a local session | No, that computer only |
-| Upload each folder in `skills/` under claude.ai → Customize → Skills | Yes |
-| Copy the `skills/` folders into a repository's `.claude/skills/` | Only for that repository |
-| `npx skills add ShiJianXi/molt` | No |
-
-Pick one. Installing two ways loads everything twice.
-
-</details>
-
 ## Use it
 
 Just ask in a cloud session:
@@ -77,7 +63,7 @@ Just ask in a cloud session:
 - "Plan this and track it on a board."
 - "Own billing from now on and keep a wiki."
 - "This needs my browser. Hand it to my computer."
-- "Read the file in my Downloads folder."
+- "Read the file on my desktop."
 
 You need a local Claude session on the same account, connected to Remote Control. In Claude
 Desktop, turn on **Connect new sessions to Remote Control**. In a terminal, run
@@ -97,14 +83,9 @@ git worktree and can use your browser.
 ## Good to know
 
 - Read the reply in the cloud session. Delivery back to the cloud isn't confirmed.
-- A cloud session started by another session can come up without your claude.ai plugins. The
-  orchestrator lists the plugins it has in each child's brief, and a child that's missing one
-  attaches the plugin's repository and links its skills in, so they load mid-session. Only the
-  skills come across, not the plugin's hooks or MCP servers. Attaching a plugin's repository needs
-  your yes, so the orchestrator asks once before it starts the children, and asks where a plugin
-  lives if you haven't said. It doesn't read your plugin files to find out. A plugin step that must happen (say,
-  a script whose output goes in the PR) goes in the child's "done when", and the orchestrator
-  checks it before calling the task done.
+- A cloud session started by another session can come up without your own plugins. If a task
+  needs one, the orchestrator tells you before starting that child, so you can start it from the
+  app instead.
 - Each child runs on a model and effort level you can pick per task, e.g. "Sonnet at low for the
   docs task". Otherwise it uses the orchestrator's own. The orchestrator passes the model when it
   starts a cloud child, and the effort too when the session tool offers it. If a child comes up at
@@ -134,20 +115,20 @@ git worktree and can use your browser.
 ## Renamed from Cloud Local Bridge
 
 This plugin was called **Cloud Local Bridge** (`cloud-local-bridge`) until version 2.0.0. Claude
-Code treats the new name as a different plugin, so an old install stops getting updates. Remove
+Code treats the new name as a different plugin, so the old plugin stops getting updates. Remove
 **Cloud Local Bridge** under Customize → Plugins and add **Molt**. Old GitHub links redirect here.
 
 ## FAQ
 
 **How do I orchestrate several Claude Code sessions at once?**
-Install Molt and say "orchestrate these tasks, one session each". The orchestrator starts a
+Add Molt and say "orchestrate these tasks, one session each". The orchestrator starts a
 session per task, each on its own branch, and passes their questions to you in one place.
 
 **How is this different from subagents?**
 A subagent runs inside one session and reports back once. Molt's orchestrator starts full sessions, each on its own branch, that can ask you questions while they work. Code tasks usually end in their own pull request, and for bigger plans with dependent tasks it offers a live plan board.
 
 **How do I let Claude Code on the web do something that needs my computer?**
-Install this plugin and ask the cloud session to hand that step to your computer. A local Claude
+Add Molt and ask the cloud session to hand that step to your computer. A local Claude
 session does it and sends the result back.
 
 **Why does SendMessage say "No agent named 'session_…' is reachable"?**
@@ -165,17 +146,9 @@ the same private wiki, and a regular review tidies up, merges duplicates and lea
 recurring trouble. Say "forget that rule" to drop a learned rule.
 
 **Why doesn't a session started by another session have my plugins?**
-Sessions you start from the app get your claude.ai plugins. A session another session starts can
-come up with only the built-in ones, and nothing when starting it turns that on. The orchestrator
-tells each child which plugins it uses and where they live, and the child loads their skills
-itself.
-
-**Why can't a child session open another repository?**
-A child can't attach a repository you haven't approved, and nobody is there to ask. Before it
-starts the children, the orchestrator reads what they need from other repositories (a PR, an issue
-or a file) and puts it in their briefs. If a child has to work in another repository, the
-orchestrator asks you once. If an attach is still refused, the child sends the orchestrator the
-exact error and it tells you.
+Sessions you start from the app get your plugins. A session another session starts can come up
+with only the built-in ones, and nothing when starting it turns that on. The orchestrator tells
+you before starting a child whose task needs one of your plugins.
 
 **Can I choose the model and effort for each child session?**
 Yes. Say which model and effort each task should use, or one for all. The orchestrator starts each
@@ -197,9 +170,9 @@ Run these from the plugin root after changing a skill:
 
 - `claude plugin eval . --tag artifact-plan`: three cases in `evals/artifact-plan/`.
 - `claude plugin eval . --tag orchestrator-wiki`: nine cases in `evals/orchestrator-wiki/`.
-CI (`.github/workflows/check.yml`) runs `claude plugin validate .`, a check that skill frontmatter
-has no `<` or `>` (claude.ai strips them from descriptions), a check that every plugin file is an
-allowed type, and a run of the brief's plugin-loading block, on every pull request. The evals call
+CI (`.github/workflows/check.yml`) checks that skill frontmatter has no `<` or `>` (claude.ai
+strips them from descriptions) and that every plugin file is an allowed type, on every pull
+request. Run `claude plugin validate .` by hand too. The evals call
 the model, so CI leaves them out. Run them by hand before a release.
 
 The plugin directory accepts only Markdown, text, JSON and YAML from plugins outside a Verified

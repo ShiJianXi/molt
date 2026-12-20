@@ -18,7 +18,7 @@ to the orchestrator, never to the user.
 
 - Run it from a **cloud** session. It needs `create_session`, `get_session` and `send_message`
   (Claude Code Remote MCP; `ToolSearch` `create session` if they aren't loaded). Without them,
-  tell the user to start the orchestrator on claude.ai/code, and stop.
+  tell the user to start the orchestrator in a Claude Code on the web session, and stop.
 - `get_session` with no id returns this session's own id and title, and its
   `session_context.model` and `session_context.effort_level`. Read them before writing any brief.
 - `create_session` takes a `model`. Whether it takes an effort level depends on the tool's
@@ -30,12 +30,10 @@ to the orchestrator, never to the user.
   own effort. Either way, `get_session` on the child shows the effort it got in
   `session_context.effort_level`.
 - A cloud child starts from its prompt alone: it has none of this conversation.
-- A cloud child may start **without the user's claude.ai plugins**. Sessions started from the app
-  get them; a child from `create_session` sometimes gets
-  only the built-in `cc-plugin-*` ones, and nothing in `create_session` turns syncing on. A skill
-  directory linked into `~/.claude/skills/` loads mid-session (it shows up after the next tool
-  call), so the brief tells the child to load what's missing that way (step 5, `Plugins`). Only
-  skills come across: a plugin's hooks and MCP servers don't.
+- A cloud child may start **without the user's own plugins**. Sessions started from the app
+  get them; a child from `create_session` sometimes doesn't, and nothing in `create_session`
+  turns them on. If a task needs one of those plugins, tell the user before starting that child:
+  they can start it from the app instead, or let it go without.
 - A cloud child replies with `send_message` to the orchestrator's `session_…` id, and the reply
   arrives here as a new turn. A local child can't: it replies with `SendMessage` to the
   orchestrator's **title** as its `ListAgents` row shows it (see the cloud-local-bridge skill).
@@ -85,26 +83,13 @@ to the orchestrator, never to the user.
    table. Don't ask just for this. A user can say "Sonnet at low for the docs task" at any point
    before that child starts.
 4. **Start the children.** Each one gets a new branch, never `main` or a branch another child uses.
-   - Before the first cloud child, list the plugins this session has: the `<plugin>:` prefixes
-     in your own skill list. Don't read plugin files or anything else in the user's home folder
-     for this. Keep the plugins the task uses; that list is the brief's `Plugins` line. Each one
-     needs its repository (`owner/repo`): use one the user already named, otherwise ask for it in
-     the question below. A plugin whose repository the user doesn't give: leave it out and say so.
-     Attaching a plugin's repository with `add_repo` widens what the child can reach, and the
-     child can't do it unless the user approved it: a brief alone isn't the
-     user's approval. The same goes for any other repository a child must work in (push to, or
-     read more than you can paste in step 2). So ask the user once, with `AskUserQuestion`, for
-     all the children: "Let the children attach <owner/repo, ...> (<which child, and why: its
-     plugins or its task>)?" On a yes, each brief's `Allowed` line names only the repositories
-     that child needs. On a no to a plugin repository, leave those plugins out of `Plugins`
-     and their steps out of `Done when`, and tell the user which plugin steps the children
-     won't do before starting them. On a no to a task
-     repository, paste what the child needs from it into the brief, or fold that work into a
-     child whose own repository it is.
-     Any plugin step the task must not skip (a script whose output goes in the PR, a required
-     check) goes into that child's `Done when` as an observable result, e.g. "PR's Cost section
-     filled from the plugin's cost script". Then a child that couldn't load the plugin fails
-     Done when instead of quietly skipping it.
+   - A child that must work in another repository (push to it, or read more than you can paste
+     in step 2) attaches it with `add_repo`, which widens what the child can reach, so the child
+     can't do it unless the user approved it: a brief alone isn't the user's approval. Ask the
+     user once, with `AskUserQuestion`, for all the children: "Let the children attach
+     <owner/repo, ...> (<which child, and why>)?" On a yes, each brief's `Allowed` line names only
+     the repositories that child needs. On a no, paste what the child needs into the brief, or
+     fold that work into a child whose own repository it is.
    - Cloud: `create_session` per task with `title` = `<task> build`, `prompt` = the brief
      (step 5), `source_url` = the repository, `outcome_branch` = its branch, `model` = the
      child's model (step 3), and its effort level if `create_session` has a parameter for it
@@ -132,25 +117,16 @@ to the orchestrator, never to the user.
    Branch: <branch>
    Done when: <observable result, e.g. PR open and CI green>
    Allowed: <every write the user approved for this task>. <If the user approved it in step 4:
-     "The user approved attaching <owner/repo, ...> with add_repo, only to <load their plugins /
-     do this task>.">
+     "The user approved attaching <owner/repo, ...> with add_repo, only for this task.">
      Never merge, approve, start other sessions, or touch a sibling's branch or item.
    Already done by the orchestrator: <shared work from step 2, facts found, decisions made>
    Siblings touch: <files or areas other tasks change; stay out of them or say why you can't>
-   Plugins (cloud child only): <name> (<owner/repo>), one per plugin from step 4. For each one
-     with no "<name>:" skills in your skill list, attach <owner/repo> with add_repo (or git clone
-     it if public) and run the block below with p=<name> and r=<the clone's path, or
-     the plugin's own folder in it when the block can't find it>. Its skills
-     load after your next tool call, without the "<name>:" prefix; where a skill says
-     ${CLAUDE_PLUGIN_ROOT}, use the plugin folder the block prints. Never write "not reported"
-     or skip a step because a plugin wasn't loaded; if it still can't be, or the block printed
-     "skipped", say so in your report.
    If add_repo is refused for any repository, don't retry it or find another way in: send the
      orchestrator the refusal's exact text at once, then carry on with what doesn't need it.
    Reply: send_message to <your session_… id>, never to the user. Send when: <milestones, e.g. PR
      open, CI green>, and when blocked on a decision. First line: one sentence with the outcome or
      the question.
-     Never put a token, password, API key, cookie or sign-in code in a report.
+     Never put sign-in details in a report.
      If send_message is refused, call confirm_repository_trust with the refusal's content_digest
      and retry once. If it is still refused, end your turn with the full report as your last
      message.
@@ -158,18 +134,7 @@ to the orchestrator, never to the user.
      the answer arrives as a new message.
    ```
 
-   Paste this block into the brief right after it, when it has a `Plugins` line:
-
-   ```sh
-   root=$r; [ -d "$root/skills" ] || root=$(find "$r" -type d -path "*/$p/skills" -not -path '*/node_modules/*' | head -1 | sed 's|/skills$||')
-   if [ -z "$root" ]; then echo "skipped $p: no skills folder found; set r to the plugin's own folder"; else
-     echo "$root"; mkdir -p ~/.claude/skills
-     for s in "$root"/skills/*/; do d=~/.claude/skills/$(basename "$s")
-       if [ -e "$d" ] && [ "$(readlink "$d")" != "${s%/}" ]; then echo "skipped $d: name taken"
-       else ln -sfn "${s%/}" "$d"; fi; done; fi
-   ```
-
-   Never put a credential (token, password, API key, cookie, sign-in code) in a brief.
+   Never put sign-in details in a brief.
 
    If this session keeps an orchestrator wiki, copy the facts a child needs into `Already done by
    the orchestrator`. Never put the wiki's link in a brief.
@@ -186,8 +151,8 @@ to the orchestrator, never to the user.
      or GitHub access error means the user (or an org owner) must grant access first; otherwise
      they can allow it on that child's session page. If the child only needed to read something,
      read it here and send it the content instead.
-   - Done (its `Done when` is met): check each plugin step in `Done when` yourself (read the PR
-     or its output). If one is missing or says "not reported", send the child back to do it. Then pass the outcome on, then ask the user with `AskUserQuestion`
+   - Done (its `Done when` is met): check it yourself (read the PR or its output). If
+     something is missing, send the child back to do it. Then pass the outcome on, then ask the user with `AskUserQuestion`
      whether to archive that child's session. Options: **Keep it** (first; an archived child stops
      answering PR reviews and CI on its branch) and **Archive it**. On Archive, a cloud child gets
      `archive_session` with its `session_…` id; for a local child, tell the user to archive it in
