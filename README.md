@@ -164,15 +164,14 @@ Run these from the plugin root after changing a skill:
 - `claude plugin eval . --tag orchestrator-wiki`: nine cases in `evals/orchestrator-wiki/`.
 CI (`.github/workflows/check.yml`) checks that skill frontmatter has no `<` or `>` (claude.ai
 strips them from descriptions) and that every plugin file is an allowed type, on every pull
-request. Run `claude plugin validate .` by hand too. The evals call
+request. Run `claude plugin validate . --profile directory` by hand too. The evals call
 the model, so CI leaves them out. Run them by hand before a release.
 
-The plugin directory accepts only Markdown, text, JSON and YAML from plugins outside a Verified
-organization, with no file starting with `#!`. It also refuses images it can't check, so the
-only image in the plugin is its listing icon, `.claude-plugin/icon.png`. The demo GIF and other
-images live on the `gh-pages` branch and are linked by URL. Keep scripts,
-HTML and test programs out of the repository; a check that needs code goes inline in
-`check.yml`.
+Keep plugin files to Markdown, text, JSON and YAML. No file should start with `#!`.
+The listing icon is the only image shipped with Molt. Keep its filename out of documentation,
+scripts and settings because the directory can flag even a mention in the README.
+Link to the demo GIF and other images on the `gh-pages` branch by URL. Keep scripts,
+HTML and test programs out of the repository. Put checks that need code inline in `check.yml`.
 
 When a review finding is accepted, fix it with a check that fails before the fix and passes after
 it. Add that check to `check.yml`, so CI keeps the bug from coming back.
