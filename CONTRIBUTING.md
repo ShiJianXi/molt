@@ -5,19 +5,17 @@ Thanks for helping. Molt is small, so the process is light.
 ## Report a bug or ask for something
 
 Open an [issue](https://github.com/ShiJianXi/molt/issues). Say what you asked Claude to do, what
-happened, and what you expected. Mention whether you were in a claude.ai/code cloud session, the
+happened, and what you expected. Mention whether you were in a Claude Code on the web session, the
 Claude desktop app or the terminal.
 
 ## Change a skill
 
 1. Fork the repo and make a branch.
 2. Edit the skill under `skills/`. Keep `SKILL.md` frontmatter free of `<` and `>`, because
-   claude.ai strips them from descriptions. Add only Markdown, text, JSON or YAML files:
-   the plugin directory refuses scripts, HTML and other programs from unverified publishers, and
-   images it can't check. Images go on the `gh-pages` branch and are linked by URL.
-3. Run the checks in the Development section. CI runs the same ones on your pull
-   request, except the evals, which call the model.
-4. If you fix a bug, add a check that fails before the fix and passes after it.
+   claude.ai strips them from descriptions. Add only Markdown, text or JSON files: no scripts,
+   programs, images or fonts. Images go on the `gh-pages` branch and are linked by address.
+3. Run the evals for the skill you changed.
+4. If you fix a bug, add an eval that fails before the fix and passes after it.
 5. Update the docs to match, and bump `version` in `.claude-plugin/plugin.json` for anything users
    will notice.
 6. Open a pull request against `main` and describe what changed and why.

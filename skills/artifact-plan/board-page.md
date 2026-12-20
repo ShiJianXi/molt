@@ -7,7 +7,7 @@ read-only: it only reads the database and never writes.
 
 ## Data
 
-Read the board's database with `const db = await window.claude.use("db")` and keep it live with
+Read the board's database with `const db = await claude.use("db")` and keep it live with
 `onSnapshot`, so every `ArtifactData` write shows without a reload:
 
 - `db.doc("plan/meta")`: `{goal, orchestrator, example?}`.
@@ -23,7 +23,7 @@ Derived, never stored:
   page. Shown to people as wave number + 1.
 - **Unblocks.** The tasks that list this task in their `blockedBy`.
 
-States: no `window.claude` or no db → "Sign in to claude.ai to see this plan." A read error →
+States: no `claude` object or no db → "Sign in to claude.ai to see this plan." A read error →
 "The plan couldn't be read. Reopen the page to try again." Nothing after 10 seconds → "The plan
 didn't load. Reopen the page to try again." No `plan/meta` → "No plan yet". No tasks → an empty
 box saying "No tasks yet. The orchestrator writes them here when it splits the work."

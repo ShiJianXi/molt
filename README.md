@@ -1,10 +1,5 @@
 # Molt: Claude Code orchestration skills
 
-[![check](https://github.com/ShiJianXi/molt/actions/workflows/check.yml/badge.svg)](https://github.com/ShiJianXi/molt/actions/workflows/check.yml)
-[![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FShiJianXi%2Fmolt%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#add-molt)
-
 **A Claude Code workflow kit that sheds its shell as the way we work with Claude changes.**
 
 Molt bundles the skills I use to work with Claude Code, and it changes as the way I work changes.
@@ -14,11 +9,9 @@ tasks, runs each in its own parallel session, tracks them on a live plan board, 
 memory in a private wiki so it can run for weeks. It can also hand browser, sign-in and local-file
 steps from cloud sessions to your computer.
 
-*Formerly Cloud Local Bridge. Already added it? See [Renamed from Cloud Local Bridge](#renamed-from-cloud-local-bridge).*
+*Formerly Cloud Local Bridge.*
 
-[Website](https://shijianxi.github.io/molt/) ·
-[Add Molt](#add-molt) ·
-[FAQ](#faq)
+[Website](https://shijianxi.github.io/molt/) · [FAQ](#faq)
 
 ![A cloud session hands a sign-in to a local session, which does it and sends the result back](https://shijianxi.github.io/molt/assets/demo.gif)
 
@@ -27,14 +20,14 @@ steps from cloud sessions to your computer.
 A Claude Code orchestrator is one session that plans the work and hands each task to its own
 session, instead of doing everything in one long chat. You talk only to the orchestrator. It
 starts the sessions, passes their questions to you, checks each pull request and tracks progress.
-Molt gives Claude Code the skills to work this way. The orchestrator runs in a claude.ai/code cloud session, and its tasks run in cloud sessions or on your computer.
+Molt gives Claude Code the skills to work this way. The orchestrator runs in a Claude Code on the web session, and its tasks run in cloud sessions or on your computer.
 
 ## What it does
 
 - **Runs tasks in parallel.** One session per task, and you only talk to one.
 - **Tracks big tasks on a live plan board.** See every task, its order and what blocks it.
 - **Long-running orchestrators keep a private wiki.** One per domain, read only by that session,
-  so you can `/compact` or `/clear` it and it picks up where it left off.
+  so you can compact or clear it and it picks up where it left off.
 - **The wiki stays small and gets better.** Old items move to an archive instead of piling up,
   and the orchestrator reviews its own friction to tidy up and learn its own rules.
 - **Tasks that need your computer.** Browser use, OAuth sign-ins, local files, desktop apps and
@@ -42,10 +35,6 @@ Molt gives Claude Code the skills to work this way. The orchestrator runs in a c
 - **Picks the right local session.** It asks which open session should do the work, or starts a
   new one for you.
 - **Replies find their way back.** No session ids to copy around.
-
-## Add Molt
-
-The [website](https://shijianxi.github.io/molt/) shows how to add Molt to your Claude account.
 
 ## Use it
 
@@ -57,20 +46,11 @@ Just ask in a cloud session:
 - "This needs my browser. Hand it to my computer."
 - "Read the file on my desktop."
 
-You need a local Claude session on the same account, connected to Remote Control. In Claude
-Desktop, turn on **Connect new sessions to Remote Control**. In a terminal, run
-`claude remote-control`.
-
-### Let the cloud start local sessions for you
-
-Run this in your project folder and leave it open:
-
-```
-claude remote-control --spawn worktree --chrome
-```
-
-The cloud session can then start a fresh local session whenever it needs one. Each gets its own
-git worktree and can use your browser.
+For steps on your computer, you need a local Claude session on the same account, connected to
+Remote Control. In Claude Desktop, turn on **Connect new sessions to Remote Control**. To let the
+cloud start fresh local sessions for you, each in its own git worktree, leave Remote Control
+running in server mode in your project folder. The
+[Remote Control docs](https://code.claude.com/docs/en/remote-control) explain both.
 
 ## Good to know
 
@@ -82,11 +62,11 @@ git worktree and can use your browser.
   docs task". Otherwise it uses the orchestrator's own. The orchestrator passes the model when it
   starts a cloud child, and the effort too when the session tool offers it. If a child comes up at
   a different effort, it tells you which one, and you change it on that child's session page or
-  set `CLAUDE_CODE_EFFORT_LEVEL` on the cloud environment the children run on.
+  in the settings of the cloud environment the children run on.
 - An orchestrator with a wiki writes to it only when a fact would otherwise be lost. Only that
-  session reads it. After `/compact`, `/clear` or a restart, say "resume my <domain>
-  orchestrator" and it reads the wiki before anything else. Prefer `/compact`: the orchestrator restates its role
-  after each wiki write, so an automatic compaction usually keeps it working from the wiki. Molt ships no hooks, so nothing runs
+  session reads it. After a compact, a clear or a restart, say "resume my <domain>
+  orchestrator" and it reads the wiki before anything else. Prefer compact: the orchestrator restates its role
+  after each wiki write, so an automatic compaction usually keeps it working from the wiki. Nothing in Molt runs
   on its own when a session starts.
 - Molt is only Markdown instructions: no scripts, no HTML files. When it makes a plan board or a
   wiki, Claude writes the page from a spec in the skill (`board-page.md`, `wiki-page.md`), so two
@@ -104,23 +84,17 @@ git worktree and can use your browser.
   on its own. It asks you before changing your rules or the scope. The review never runs in
   another session, a subagent or on a schedule, and never reads other sessions.
 
-## Renamed from Cloud Local Bridge
-
-This plugin was called **Cloud Local Bridge** (`cloud-local-bridge`) until version 2.0.0. Claude
-Code treats the new name as a different plugin, so the old plugin stops getting updates. Swap
-**Cloud Local Bridge** for **Molt**. Old GitHub links redirect here.
-
 ## FAQ
 
 **How do I orchestrate several Claude Code sessions at once?**
-Add Molt and say "orchestrate these tasks, one session each". The orchestrator starts a
+Say "orchestrate these tasks, one session each". The orchestrator starts a
 session per task, each on its own branch, and passes their questions to you in one place.
 
 **How is this different from subagents?**
 A subagent runs inside one session and reports back once. Molt's orchestrator starts full sessions, each on its own branch, that can ask you questions while they work. Code tasks usually end in their own pull request, and for bigger plans with dependent tasks it offers a live plan board.
 
 **How do I let Claude Code on the web do something that needs my computer?**
-Add Molt and ask the cloud session to hand that step to your computer. A local Claude
+Ask the cloud session to hand that step to your computer. A local Claude
 session does it and sends the result back.
 
 **Why does SendMessage say "No agent named 'session_…' is reachable"?**
@@ -129,7 +103,7 @@ for you.
 
 **Can I clear or compact a long-running orchestrator?**
 Yes, if it keeps a wiki. Ask it to own a domain and keep a wiki. It saves decisions and what's
-running as they happen, so `/compact` and `/clear` lose nothing: afterwards, say "resume my
+running as they happen, so compacting or clearing loses nothing: afterwards, say "resume my
 <domain> orchestrator". Each wiki is private to the one session that owns it.
 
 **Won't a wiki kept for months get huge?**
@@ -149,43 +123,19 @@ running sessions. When the tool that starts cloud sessions has no effort setting
 its environment's default, and the orchestrator tells you how to change it.
 
 **Does it collect any data?**
-No. It has no servers, no hooks and no scripts, and it reads no credentials. Its manifest declares an
-empty `mcpServers` list to say so outright. When a sign-in is
-handed to your computer, it stays there: only "it worked" comes back, never a token or password. See the [privacy policy](PRIVACY.md).
+No. It has no servers and no scripts, and it reads no sign-in details. When a sign-in is
+handed to your computer, it stays there: only "it worked" comes back, never the sign-in itself. See the [privacy policy](PRIVACY.md).
 
 **Is it free?**
 Yes. Free and open source.
 
 ## Development
 
-Run these from the plugin root after changing a skill:
-
-- `claude plugin eval . --tag artifact-plan`: three cases in `evals/artifact-plan/`.
-- `claude plugin eval . --tag orchestrator-wiki`: nine cases in `evals/orchestrator-wiki/`.
-CI (`.github/workflows/check.yml`) checks that skill frontmatter has no `<` or `>` (claude.ai
-strips them from descriptions) and that every plugin file is an allowed type, on every pull
-request. Run `claude plugin validate . --profile directory` by hand too. The evals call
-the model, so CI leaves them out. Run them by hand before a release.
-
-Keep plugin files to Markdown, text, JSON and YAML. No file should start with `#!`.
-Molt ships no images or fonts.
-Link to the demo GIF and other images on the `gh-pages` branch by URL. Keep scripts,
-HTML and test programs out of the repository. Put checks that need code inline in `check.yml`.
-
-When a review finding is accepted, fix it with a check that fails before the fix and passes after
-it. Add that check to `check.yml`, so CI keeps the bug from coming back.
-
-## Website
-
-The [website](https://shijianxi.github.io/molt/) lives on the `gh-pages` branch. The page title,
-description, the line under the main heading and this README's "Today" paragraph name the current
-workflow. When the way of working changes, update those lines and add a page for the new workflow.
-Keep old workflow pages up and mark them as earlier workflows. Agents can read
+Molt is only Markdown, text and JSON files: no scripts, no programs, no images and no fonts.
+Images for the docs live on the website and are linked by address. The evals in `evals/` compare
+each skill's output with and without Molt. The [website](https://shijianxi.github.io/molt/)
+lives on the `gh-pages` branch, and agents can read
 [llms.txt](https://shijianxi.github.io/molt/llms.txt).
-
-Every page has a dark and a light theme. It follows the system setting until a visitor uses the
-theme button in the header, which remembers their choice. A new page needs the same theme colors,
-the small script in `<head>` that applies the saved theme before the page draws, and the button.
 
 ## Contributing
 

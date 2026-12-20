@@ -8,7 +8,7 @@ it shows plain sentences and folds every technical value away.
 
 ## Data
 
-Read with `const db = await window.claude.use("db")` and keep it live with `onSnapshot`:
+Read with `const db = await claude.use("db")` and keep it live with `onSnapshot`:
 
 - `db.collection("wiki")`: doc `meta`, doc `review`, and every doc whose id starts with
   `archive-` (the archive months).
@@ -20,7 +20,7 @@ Treat every list as possibly missing (`[]`). Dates stored as `YYYY-MM-DD` are ca
 them as local dates so they show on the right day in every timezone; full ISO times show with the
 time ("Nov 3, 4:05 PM").
 
-States: no `window.claude` or no db → "Only the wiki's owner can read it. Sign in to claude.ai as
+States: no `claude` object or no db → "Only the wiki's owner can read it. Sign in to claude.ai as
 the owner." A read error (the data is owner-only) → "Only the wiki's owner can read it." Nothing
 after 10 seconds → "The wiki didn't load. Reopen the page to try again." No `meta` → "No wiki
 yet".

@@ -25,7 +25,7 @@ to the orchestrator, never to the user.
   version: read its schema (`ToolSearch` `select:mcp__claude-code-remote__create_session`) and use
   the parameter if one is there (`effort`, `effort_level` or similar). Without one, a cloud child
   starts at its environment's default effort. Its effort can then change only on its session page,
-  or with `CLAUDE_CODE_EFFORT_LEVEL` (`low` to `max`) set on the environment it runs on, which
+  or with the effort level setting on the environment it runs on, which
   overrides effort for every session there. A brief can't change it: the child has no tool for its
   own effort. Either way, `get_session` on the child shows the effort it got in
   `session_context.effort_level`.
@@ -95,16 +95,15 @@ to the orchestrator, never to the user.
      child's model (step 3), and its effort level if `create_session` has a parameter for it
      (**Facts**). Then `get_session` the child and check `session_context.model` and `session_context.effort_level`: when either isn't what step 3
      chose, tell the user which child got what, and that they can change it on the child's
-     session page, or set `CLAUDE_CODE_EFFORT_LEVEL` on the environment the children run on (it
-     applies to every session there, this one too if it shares it). Set that variable only
+     session page, or set the effort level on the environment the children run on (it
+     applies to every session there, this one too if it shares it). Change that setting only
      when the user asks. A child attaches any other repository itself with `add_repo`, and only
      one its `Allowed` line names.
-   - Local: pass the model and effort when you start it: `claude --model <model> --effort
-     <level>` for a terminal session you start from here. If you can't (the user opens it, or
+   - Local: pass the model and effort when you start a terminal session from here. If you can't (the user opens it, or
      Desktop starts it), tell the user which model and effort to pick there.
      For each task, follow the cloud-local-bridge skill's **Sender** steps 1–4, with one
-     git worktree per child: `claude remote-control --spawn worktree`, a Desktop worktree session,
-     or `git worktree add`. Never put two children in the same checkout. The user picks the
+     git worktree per child: Remote Control server mode with a worktree per session, a Desktop
+     worktree session, or a worktree you make with git. Never put two children in the same checkout. The user picks the
      approach there (start it from here on a bridge environment, or open it themselves); ask once
      for all the children, not once per child, unless the user wants to pick per task.
 5. **The brief.** For a local child, the cloud-local-bridge `HANDOFF` header comes first (it
