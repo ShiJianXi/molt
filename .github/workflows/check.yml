@@ -16,6 +16,7 @@ jobs:
           bad=0
           while IFS= read -r -d '' f; do
             case "$f" in
+              .claude-plugin/icon.png) continue ;;
               *.md|*.txt|*.json|*.yml|*.yaml|LICENSE|.gitignore) ;;
               *) echo "not an allowed type: $f"; bad=1; continue ;;
             esac

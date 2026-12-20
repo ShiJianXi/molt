@@ -45,15 +45,7 @@ Molt gives Claude Code the skills to work this way. The orchestrator runs in a c
 
 ## Add Molt
 
-Add it once to your claude.ai account. Your cloud and local sessions both get it.
-
-1. Open [Customize → Plugins](https://claude.ai/customize/plugins) on claude.ai or in Claude
-   Desktop.
-2. Find **Molt** under **Discover** and choose **Add**.
-3. Start a new session.
-
-Not in Discover yet, or want the newest version? Choose **Add → Add marketplace** instead and enter
-`ShiJianXi/molt`.
+The [website](https://shijianxi.github.io/molt/) shows how to add Molt to your Claude account.
 
 ## Use it
 
@@ -115,8 +107,8 @@ git worktree and can use your browser.
 ## Renamed from Cloud Local Bridge
 
 This plugin was called **Cloud Local Bridge** (`cloud-local-bridge`) until version 2.0.0. Claude
-Code treats the new name as a different plugin, so the old plugin stops getting updates. Remove
-**Cloud Local Bridge** under Customize → Plugins and add **Molt**. Old GitHub links redirect here.
+Code treats the new name as a different plugin, so the old plugin stops getting updates. Swap
+**Cloud Local Bridge** for **Molt**. Old GitHub links redirect here.
 
 ## FAQ
 
@@ -177,7 +169,8 @@ the model, so CI leaves them out. Run them by hand before a release.
 
 The plugin directory accepts only Markdown, text, JSON and YAML from plugins outside a Verified
 organization, with no file starting with `#!`. It also refuses images it can't check, so the
-demo GIF and other images live on the `gh-pages` branch and the README links them by URL. Keep scripts,
+only image in the plugin is its listing icon, `.claude-plugin/icon.png`. The demo GIF and other
+images live on the `gh-pages` branch and are linked by URL. Keep scripts,
 HTML and test programs out of the repository; a check that needs code goes inline in
 `check.yml`.
 
