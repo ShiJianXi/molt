@@ -3,7 +3,7 @@ name: orchestrator-wiki
 description: >
   Keeps a small private wiki for one long-running, single-domain orchestrator session, so its
   context can be compacted or cleared and it carries on from the wiki instead of from memory. Use
-  when the user wants a long-running orchestrator or agent for one domain ("own X from
+  when the user wants a long-running orchestrator for one domain ("own X from
   now on", "keep a wiki", "a long-running orchestrator for X", "so I can clear your context safely"),
   when the user asks to resume a domain orchestrator or hands over a wiki link to resume, when the user asks the orchestrator to review, clean up or improve itself or its wiki
   (including asking for a scheduled job or subagent to do it), and before writing anything to an
@@ -19,7 +19,7 @@ stays small: what falls off the pages goes to an archive inside the same wiki (s
 orchestrator reviews its own friction now and then to tidy up and learn rules (step 9).
 
 The page is written from `wiki-page.md` in this skill's directory; the data lives in the
-artifact's database, so writes are database writes, never republishes. The plugin ships no hooks, so nothing reloads the
+artifact's database, so writes are database writes, never republishes. Nothing reloads the
 wiki for you: after `/compact` or `/clear` the user says "resume my <domain> orchestrator" (or a
 compacted summary names the wiki) and step 4 runs.
 
@@ -28,13 +28,12 @@ compacted summary names the wiki) and step 4 runs.
 - `/compact` and `/clear` run as soon as they are typed. No model turn comes before them, so
   nothing can be saved "just before". The wiki is written as facts happen (step 3), so it is
   current whenever either runs.
-- `/compact` keeps Claude Code's own session id. `/clear` starts a new one (`SessionEnd` with reason
-  `clear`, then `SessionStart` with source `clear`). Both stay in the same Claude process.
+- `/compact` keeps Claude Code's own session id. `/clear` starts a new one. Both stay in the same Claude process.
 - After `/compact` the summary usually still names the domain and the wiki link; after `/clear`
   nothing does. Either way, the user's "resume my <domain> orchestrator" is the trigger, and
   step 5 finds the wiki when the link isn't in context.
 - The cloud `session_…` id from `get_session` is not Claude Code's own id: it names the
-  claude.ai/code session and survives `/compact`, `/clear` and a container restart. A local
+  Claude Code on the web session and survives `/compact`, `/clear` and a container restart. A local
   session has no id you can read, so there the user's word is the proof of ownership. If the ids
   ever don't match after the user asked you to resume, that request is the user's word for step 6.
 
@@ -154,7 +153,7 @@ finishes or is archived (overwrite `state`); a plan board is created (add `{titl
 "note that in the wiki" or "forget that".
 
 Never write: child progress reports, CI runs, transcripts, tool output, diffs, guesses, plans the
-user hasn't approved, anything about another domain or thread, secrets or credentials.
+user hasn't approved, anything about another domain or thread, or sign-in details.
 
 After each wiki write, end your reply with one short line, "<domain> orchestrator, working from its
 wiki." Nothing reloads the wiki for you, so this keeps the role in any automatic compaction's
@@ -269,7 +268,7 @@ Tiers:
   Apply the chosen ones in a second batch. Record the rest in `wiki/review` `declined` with
   `until` 30 days out, and don't raise them again before then.
 - **Suggest:** say it in chat in plain words, without the wiki link or wiki contents. Never edit a
-  skill, CLAUDE.md, project memory, a repository file or another session to carry it out yourself.
+  skill, a project instruction file, project memory, a repository file or another session to carry it out yourself.
 - Never permanently delete anything, from any tier.
 
 **Record.** In the same batch: the page changes, the archive entries, `wiki/review` =

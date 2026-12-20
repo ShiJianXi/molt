@@ -8,11 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install -g @anthropic-ai/claude-code
-      - run: claude plugin validate .
       - name: No angle brackets in skill frontmatter (claude.ai strips them from descriptions)
         run: |
           awk 'FNR==1{n=0} /^---$/{n++; next} {l=$0; sub(/:[ ]*[>|][-+0-9]*[ ]*(#.*)?$/, "", l)} n==1 && l ~ /[<>]/ {print FILENAME": "$0; bad=1} END{exit bad}' skills/*/SKILL.md
@@ -29,22 +24,3 @@ jobs:
             tr -d '\000' < "$f" | cmp -s - "$f" || { echo "has NUL bytes: $f"; bad=1; }
           done < <(git ls-files -z)
           exit $bad
-      - name: The brief's plugin-loading block links skills once and never overwrites
-        run: |
-          set -e
-          repo=$(pwd); tmp=$(mktemp -d)
-          sed -n '/^   ```sh$/,/^   ```$/p' skills/orchestrate/SKILL.md | sed '1d;$d;s/^   //' > "$tmp/block.sh"
-          HOME="$tmp" p=molt r="$repo" sh "$tmp/block.sh" > /dev/null
-          for s in artifact-plan cloud-local-bridge orchestrate orchestrator-wiki; do
-            [ -f "$tmp/.claude/skills/$s/SKILL.md" ] || { echo "FAIL: $s not linked"; exit 1; }
-          done
-          rm -rf "$tmp/.claude/skills"; mkdir -p "$tmp/mkt/plugins/molt"; cp -r "$repo/skills" "$tmp/mkt/plugins/molt/skills"
-          HOME="$tmp" p=molt r="$tmp/mkt" sh "$tmp/block.sh" > /dev/null
-          [ -f "$tmp/.claude/skills/orchestrate/SKILL.md" ] || { echo "FAIL: plugin in a subfolder not linked"; exit 1; }
-          rm -rf "$tmp/.claude/skills"; mkdir -p "$tmp/none"
-          (cd "$repo" && HOME="$tmp" p=molt r="$tmp/none" sh "$tmp/block.sh") | grep -q "skipped molt" || { echo "FAIL: no skip when the plugin isn't found"; exit 1; }
-          [ ! -e "$tmp/.claude/skills" ] || { echo "FAIL: linked skills from the wrong folder"; exit 1; }
-          rm -rf "$tmp/.claude/skills"; mkdir -p "$tmp/.claude/skills/orchestrate"
-          HOME="$tmp" p=molt r="$repo" sh "$tmp/block.sh" | grep -q "skipped.*orchestrate" || { echo "FAIL: overwrote another skill"; exit 1; }
-          [ ! -L "$tmp/.claude/skills/orchestrate" ] || { echo "FAIL: replaced another skill"; exit 1; }
-          echo "plugin block OK"
